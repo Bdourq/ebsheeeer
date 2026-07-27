@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Search, Gift, Send, AlertCircle, ArrowRight, Car, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Phone, Search, Gift, Send, AlertCircle, ArrowRight, Car, Sparkles, CheckCircle2, Users } from 'lucide-react';
 import { Customer } from '../types';
 
 interface CustomerLoginPortalProps {
@@ -60,7 +60,7 @@ export const CustomerLoginPortal: React.FC<CustomerLoginPortalProps> = ({ custom
               أبشر
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-900">استعلام نقاط العميل (FLOW 3)</h2>
+              <h2 className="text-xl font-black text-slate-900">استعلام نقاط العميل</h2>
               <p className="text-xs text-slate-500 font-semibold">
                 دخول مباشر برقم الهاتف - بدون كلمة سر أو OTP ⚡
               </p>
@@ -221,6 +221,36 @@ export const CustomerLoginPortal: React.FC<CustomerLoginPortalProps> = ({ custom
                 />
               </div>
             </div>
+          </div>
+
+          {/* Referral Rewards Box */}
+          <div className="bg-gradient-to-r from-amber-500/15 via-rose-500/15 to-amber-500/15 border border-amber-500/30 rounded-2xl p-4.5 space-y-2.5 text-slate-100">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-amber-400 shrink-0" />
+                <h4 className="font-black text-sm text-amber-300">مكافآت الإحالة (ربح إضافي مع أصدقائك) 🎁</h4>
+              </div>
+              <span className="bg-amber-400/20 text-amber-300 text-[11px] font-black px-2.5 py-0.5 rounded-full border border-amber-400/30">
+                دعوة أصدقائك
+              </span>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed font-medium">
+              شارِك رقمنا مع أصدقائك واكسب نقاطاً مجانية! عند حجز أي صديق رحلته، يطلب منه إرسال رسالة تبدأ برقم هاتفك المسجل:
+              <span className="font-mono font-black text-amber-300 bg-slate-800 px-2.5 py-0.5 rounded-lg border border-amber-500/30 mr-1.5 inline-block dir-ltr">
+                {searchedCustomer.phone}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                const text = `أبشر! احجز توصيلتك مع ابشر - فزعة الشمال وتجمع نقاط لرحلات مجانية! 🚗\nعند التواصل معهم، أرسل رسالتك تبدأ برقم هاتفي (${searchedCustomer.phone}) لنربح سوا! 🎁\nرابط متابعة النقاط: https://ebshir.com/p/${searchedCustomer.phone}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+              }}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs px-4 py-2.5 rounded-xl transition-all cursor-pointer shadow-sm mt-1"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>مشاركة رابط ورقم الإحالة لأصدقائك عبر الواتساب 📲</span>
+            </button>
           </div>
 
           {/* Past Trips Log */}

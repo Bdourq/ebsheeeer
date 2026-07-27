@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Copy, Check, Send, X, CheckCircle2, Gift, Bot, Loader2, AlertCircle } from 'lucide-react';
 import { ReceiptModalData } from '../types';
 import { formatWhatsAppPhone } from '../utils/loyalty';
@@ -13,6 +13,12 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ data, onClose }) => 
   const [copied, setCopied] = useState(false);
   const [sendingUltraMsg, setSendingUltraMsg] = useState(false);
   const [ultraMsgResult, setUltraMsgResult] = useState<{ success: boolean; message: string } | null>(null);
+
+  useEffect(() => {
+    if (data && !ultraMsgResult && !sendingUltraMsg) {
+      handleAutoSendUltraMsg();
+    }
+  }, [data]);
 
   if (!data) return null;
 
