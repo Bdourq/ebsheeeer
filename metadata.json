@@ -1,0 +1,6 @@
+{
+  "name": "ابشر - فزعة الشمال",
+  "description": "نظام نقاط ولائي لتوصيلات ابشر فزعة الشمال (اربد - عمان والعكس)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
